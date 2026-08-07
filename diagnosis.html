@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>항공 인증 준비도 무료 진단 — AW인증솔루션</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#f4f7fb;--white:#fff;--panel:#eef3f9;--line:#dbe4ef;--line2:#e6edf5;
+  --navy:#0b2545;--ink:#1c2b40;--blue:#2b6ef2;--blue-d:#1f5ad6;--blue-soft:#eaf1fe;
+  --sub:#5a6b82;--muted:#94a3b8;--green:#12873f;--amber:#e08600;--red:#e5484d;
+  --radius:14px;
+}
+body{background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:36px 16px 90px;-webkit-font-smoothing:antialiased}
+.logo{font-family:'Rajdhani','Noto Sans KR',sans-serif;font-size:15px;font-weight:700;letter-spacing:.14em;color:var(--navy);margin-bottom:26px;text-align:center}
+.logo span{color:var(--blue);font-weight:700}
+.card{width:100%;max-width:600px;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:38px 34px;box-shadow:0 18px 50px rgba(11,37,69,.08)}
+
+/* Progress */
+.prog-wrap{margin-bottom:30px}
+.prog-label{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:9px;font-weight:600}
+.prog-label #stepCount{font-family:'Rajdhani','Noto Sans KR',sans-serif;font-weight:700;font-size:14px;color:var(--navy)}
+.prog-bar{height:6px;background:#e7edf4;border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--blue),#5b8cff);border-radius:99px;transition:width .45s cubic-bezier(.2,.7,.2,1)}
+
+/* Info form */
+.section-tag{font-family:'Rajdhani','Noto Sans KR',sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--blue);margin-bottom:12px;text-transform:uppercase}
+.form-title{font-size:24px;font-weight:900;line-height:1.4;margin-bottom:8px;color:var(--navy);letter-spacing:-.02em}
+.form-sub{font-size:14px;color:var(--sub);margin-bottom:28px;line-height:1.7}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--muted);margin-bottom:7px}
+.field input{width:100%;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:14px;color:var(--ink);font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s}
+.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(43,110,242,.12)}
+.field input::placeholder{color:var(--muted)}
+.btn-primary{width:100%;padding:16px;background:var(--blue);color:#fff;border:none;border-radius:var(--radius);font-size:15px;font-weight:800;cursor:pointer;margin-top:10px;transition:background .15s,transform .15s;box-shadow:0 8px 20px rgba(43,110,242,.24)}
+.btn-primary:hover{background:var(--blue-d);transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* Question */
+.q-tag{font-family:'Rajdhani','Noto Sans KR',sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--blue);margin-bottom:12px;text-transform:uppercase}
+.q-title{font-size:22px;font-weight:900;line-height:1.45;margin-bottom:6px;color:var(--navy);letter-spacing:-.02em}
+.q-sub{font-size:13.5px;color:var(--sub);margin-bottom:26px;line-height:1.7}
+.options{display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;align-items:center;gap:14px;padding:18px 18px;border:1.5px solid var(--line);border-radius:var(--radius);cursor:pointer;transition:all .18s;background:var(--white)}
+.opt:hover{border-color:#b9d0fb;background:#f7faff;transform:translateY(-1px)}
+.opt.selected{border-color:var(--blue);background:var(--blue-soft);box-shadow:0 4px 14px rgba(43,110,242,.12)}
+.opt-radio{width:22px;height:22px;border-radius:50%;border:2px solid #cbd6e4;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .18s}
+.opt.selected .opt-radio{border-color:var(--blue);background:var(--blue)}
+.opt.selected .opt-radio::after{content:'✓';color:#fff;font-size:13px;font-weight:900;line-height:1}
+.opt-body{flex:1}
+.opt-text{font-size:15px;color:var(--navy);line-height:1.4;font-weight:700}
+.opt-desc{font-size:12.5px;color:var(--sub);margin-top:4px;font-weight:400;line-height:1.5}
+.opt.selected .opt-text{color:var(--blue-d)}
+.na-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--panel);color:var(--muted);border:1px solid var(--line);margin-bottom:5px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-top:22px;border-top:1px solid var(--line2)}
+.btn-back{background:none;border:none;color:var(--sub);font-size:14px;font-weight:600;cursor:pointer;padding:10px 4px;transition:color .15s}
+.btn-back:hover{color:var(--navy)}
+.btn-next{padding:13px 32px;background:var(--blue);color:#fff;border:none;border-radius:var(--radius);font-size:14.5px;font-weight:800;cursor:pointer;opacity:.4;transition:all .18s;box-shadow:0 8px 20px rgba(43,110,242,.24)}
+.btn-next.on{opacity:1}
+.btn-next.on:hover{background:var(--blue-d);transform:translateY(-1px)}
+.skip-note{font-size:11.5px;color:var(--muted);text-align:right;margin-top:10px}
+
+/* Result */
+.score-row{display:flex;align-items:flex-end;gap:18px;margin-bottom:10px}
+.score-num{font-family:'Rajdhani','Noto Sans KR',sans-serif;font-size:68px;font-weight:700;line-height:1;color:var(--blue)}
+.score-label{font-size:13px;color:var(--muted);font-weight:600}
+.score-level{font-size:19px;font-weight:900;margin-top:4px;color:var(--navy)}
+.score-bar{height:8px;background:#e7edf4;border-radius:99px;margin-bottom:30px;overflow:hidden}
+.score-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),#5b8cff);transition:width 1s ease}
+.dim-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:26px}
+.dim-card{padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
+.dim-label{font-size:10.5px;color:var(--muted);letter-spacing:.06em;margin-bottom:6px;font-weight:700}
+.dim-val{font-size:14px;font-weight:800}
+.good{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}.na{color:var(--muted)}
+.risk-title{font-size:12px;font-weight:800;letter-spacing:.05em;color:var(--muted);margin-bottom:12px}
+.risk-list{display:flex;flex-direction:column;gap:8px;margin-bottom:30px}
+.risk-item{font-size:13px;color:#7a4a12;padding:13px 15px;background:#fff7ed;border:1px solid #fde3c0;border-radius:10px;display:flex;gap:9px;align-items:flex-start;line-height:1.55}
+.mail-notice{text-align:center;padding:24px;background:var(--blue-soft);border:1px solid #cbe0fd;border-radius:14px;font-size:13px;color:var(--sub);line-height:1.75}
+.mail-notice strong{display:block;font-size:16px;color:var(--navy);margin-bottom:5px;font-weight:800}
+.restart{display:block;width:100%;text-align:center;font-size:12.5px;color:var(--muted);background:none;border:none;cursor:pointer;margin-top:18px;font-weight:600}
+.restart:hover{color:var(--sub)}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PG61ZNXM4D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PG61ZNXM4D');
+</script>
+</head>
+<body>
+<form name="aw-diagnosis-request" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="aw-diagnosis-request"/>
+  <input name="name"/><input name="company"/><input name="phone"/><input name="email"/><input name="bot-field"/>
+</form>
+
+<div class="logo">→ AW인증솔루션 <span>by 항공인증컨설팅</span></div>
+
+<div class="card" id="app">
+  <div class="prog-wrap">
+    <div class="prog-label"><span id="stepLabel">정보 입력</span><span id="stepCount"></span></div>
+    <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  </div>
+  <div id="area"></div>
+</div>
+
+<script>
+emailjs.init('jy963FzKbEXJVfcxz');
+
+const SERVICE_ID = 'service_yacd3k2';
+const TEMPLATE_ID = 'template_metc23n';
+
+let userInfo = {};
+let answers = {};
+let activeQ = [];
+let current = 0;
+
+const questions = [
+  {
+    id:'type', tag:'기업 유형', title:'어떤 유형의 기업인가요?', sub:'가장 가까운 항목을 선택해주세요.',
+    options:[
+      {val:'uam', text:'UAM / eVTOL 스타트업', desc:'도심 항공 모빌리티 개발'},
+      {val:'parts', text:'항공기 부품·장비 제조사', desc:'TSOA / PMA 인증 대상'},
+      {val:'convert', text:'자동차·방산 → 항공 전환', desc:'타 산업 경험 보유'},
+      {val:'mro', text:'MRO / 정비 조직', desc:'AMO 설립 또는 운영'},
+      {val:'other', text:'기타', desc:'연구기관, 학교 등'},
+    ]
+  },
+  {
+    id:'stage', tag:'개발 단계', title:'현재 개발 단계는 어디인가요?', sub:'',
+    options:[
+      {val:'concept', text:'개념 설계 단계', desc:'요구도 정의 시작 전후'},
+      {val:'prelim', text:'예비 설계 단계 (PDR 준비)', desc:'Top Requirement 수립 중'},
+      {val:'detail', text:'상세 설계 단계 (CDR 준비)', desc:'시험 계획 수립 중'},
+      {val:'test', text:'시험 및 인증 신청 단계', desc:'감항 당국 제출 준비'},
+      {val:'na', text:'해당 없음 / 아직 모름', desc:'', na:true},
+    ]
+  },
+  {
+    id:'tf', tag:'TF 구성', title:'인증 전담 조직(TF/담당자)이 구성되어 있나요?', sub:'',
+    skip:['mro','other'],
+    options:[
+      {val:'yes_full', text:'전담 TF 구성 완료', desc:'역할·책임 명확히 정의됨'},
+      {val:'yes_partial', text:'일부 인원 지정', desc:'겸직 또는 임시 구성'},
+      {val:'no', text:'아직 없음', desc:'인증 담당자 미지정'},
+      {val:'na', text:'해당 없음', desc:'당사 구조에 맞지 않음', na:true},
+    ]
+  },
+  {
+    id:'topreq', tag:'요구도', title:'최상위 요구도(Top Requirement)가 정의되어 있나요?', sub:'개발 방향의 기준점이 되는 요구도입니다.',
+    skip:['mro'],
+    options:[
+      {val:'yes', text:'문서화 완료', desc:'근거 및 추적성 확보'},
+      {val:'partial', text:'일부 정의', desc:'구두 합의 수준'},
+      {val:'no', text:'없음', desc:'아직 미정'},
+      {val:'na', text:'해당 없음', desc:'', na:true},
+    ]
+  },
+  {
+    id:'traceability', tag:'추적성', title:'요구도 추적성(Traceability)이 관리되고 있나요?', sub:'요구도 → 설계 → 시험 연결 여부입니다.',
+    options:[
+      {val:'yes', text:'Traceability Matrix 운영 중', desc:'도구 또는 문서로 관리'},
+      {val:'partial', text:'일부만 연결', desc:'특정 파트만 추적 가능'},
+      {val:'no', text:'없음', desc:'연결 관계 미관리'},
+      {val:'na', text:'해당 없음', desc:'', na:true},
+    ]
+  },
+  {
+    id:'schedule', tag:'일정 연계', title:'인증 일정이 개발 마일스톤과 연계되어 있나요?', sub:'PDR·CDR·FRR과 인증 제출 일정의 연계 여부입니다.',
+    options:[
+      {val:'yes', text:'완전 연계', desc:'마일스톤별 인증 체크포인트 있음'},
+      {val:'partial', text:'부분 연계', desc:'일부 마일스톤만 고려'},
+      {val:'no', text:'미연계', desc:'개발 일정과 분리되어 있음'},
+      {val:'na', text:'해당 없음', desc:'', na:true},
+    ]
+  },
+  {
+    id:'qms', tag:'품질체계', title:'품질경영시스템(QMS)이 구축되어 있나요?', sub:'',
+    options:[
+      {val:'yes', text:'구축 완료·운영 중', desc:'내부 심사 실적 있음'},
+      {val:'building', text:'구축 진행 중', desc:'범위 및 절차 수립 중'},
+      {val:'no', text:'없음', desc:'미착수'},
+      {val:'na', text:'해당 없음', desc:'', na:true},
+    ]
+  },
+  {
+    id:'uam_special', tag:'UAM 특수 기준', title:'UAM 특수 인증 기준을 파악하고 있나요?', sub:'Special Condition, eVTOL 인증 기준 등입니다.',
+    skip:['parts','mro','other'],
+    options:[
+      {val:'yes', text:'SC·eVTOL 기준 숙지', desc:'국토부 / FAA 동향 파악'},
+      {val:'partial', text:'기본 개념만 파악', desc:'상세 기준은 미확인'},
+      {val:'no', text:'파악 못함', desc:'일반 항공기 기준으로만 접근'},
+      {val:'na', text:'해당 없음 (UAM 아님)', desc:'', na:true},
+    ]
+  },
+];
+
+function getActiveQ(type){
+  return questions.filter(q => !q.skip || !q.skip.includes(type));
+}
+
+// ── 정보 입력 화면 ──
+function renderInfo(){
+  document.getElementById('stepLabel').textContent = '정보 입력';
+  document.getElementById('stepCount').textContent = '';
+  document.getElementById('progFill').style.width = '0%';
+  document.getElementById('area').innerHTML = `
+    <div class="section-tag">STEP 1 · 정보 입력</div>
+    <div class="form-title">무료 인증 준비도 진단</div>
+    <div class="form-sub">아래 정보를 입력하시면 진단 결과를<br/>이메일로 바로 보내드립니다.</div>
+    <div class="field"><label>성함 *</label><input type="text" id="inName" placeholder="홍길동" required/></div>
+    <div class="field"><label>회사명 *</label><input type="text" id="inCompany" placeholder="(주)회사명" required/></div>
+    <div class="field"><label>전화번호 *</label><input type="tel" id="inPhone" placeholder="010-0000-0000" required/></div>
+    <div class="field"><label>이메일 주소 * (결과 수신용)</label><input type="email" id="inEmail" placeholder="example@company.com" required/></div>
+    <button class="btn-primary" onclick="startDiag()">무료 진단 시작하기 →</button>
+  `;
+}
+
+function startDiag(){
+  const name = document.getElementById('inName').value.trim();
+  const company = document.getElementById('inCompany').value.trim();
+  const phone = document.getElementById('inPhone').value.trim();
+  const email = document.getElementById('inEmail').value.trim();
+  if(!name||!company||!phone||!email){alert('모든 항목을 입력해주세요.');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('이메일 주소를 올바르게 입력해주세요.');return;}
+  userInfo = {name, company, phone, email};
+  // 신청자 정보 네티파이 폼으로 전송 (진단 이탈해도 리드 확보)
+  try{
+    const fd=new URLSearchParams();
+    fd.append('form-name','aw-diagnosis-request');
+    fd.append('name',name);fd.append('company',company);
+    fd.append('phone',phone);fd.append('email',email);
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:fd.toString()});
+  }catch(e){}
+  activeQ = getActiveQ('');
+  current = 0;
+  renderQ();
+}
+
+// ── 질문 화면 ──
+function renderQ(){
+  const q = activeQ[current];
+  const total = activeQ.length;
+  const pct = Math.round(((current+1)/total)*100);
+  document.getElementById('progFill').style.width = pct+'%';
+  document.getElementById('stepLabel').textContent = q.tag;
+  document.getElementById('stepCount').textContent = `${current+1} / ${total}`;
+
+  let opts = q.options.map(o => {
+    const sel = answers[q.id]===o.val ? 'selected' : '';
+    const naBadge = o.na ? `<div class="na-badge">해당없음</div>` : '';
+    return `<div class="opt ${sel}" onclick="selectOpt('${q.id}','${o.val}')">
+      <div class="opt-radio"></div>
+      <div class="opt-body">${naBadge}<div class="opt-text">${o.text}</div>${o.desc?`<div class="opt-desc">${o.desc}</div>`:''}</div>
+    </div>`;
+  }).join('');
+
+  const hasNA = q.options.some(o=>o.na);
+  const isLast = current === activeQ.length-1;
+
+  document.getElementById('area').innerHTML = `
+    <div class="q-tag">${q.tag}</div>
+    <div class="q-title">${q.title}</div>
+    ${q.sub?`<div class="q-sub">${q.sub}</div>`:''}
+    <div class="options">${opts}</div>
+    ${hasNA?`<div class="skip-note">해당 없음 선택 시 중립 처리됩니다</div>`:''}
+    <div class="nav">
+      <button class="btn-back" onclick="goBack()">← 이전</button>
+      <button class="btn-next ${answers[q.id]?'on':''}" id="btnNext" onclick="goNext()">${isLast?'결과 보기 →':'다음 →'}</button>
+    </div>
+  `;
+}
+
+function selectOpt(id, val){
+  answers[id] = val;
+  if(id==='type') activeQ = getActiveQ(val);
+  renderQ();
+}
+
+function goNext(){
+  const q = activeQ[current];
+  if(!answers[q.id]) return;
+  if(current < activeQ.length-1){ current++; renderQ(); }
+  else showResult();
+}
+
+function goBack(){
+  if(current>0){ current--; renderQ(); }
+  else renderInfo();
+}
+
+// ── 점수 계산 ──
+function calcScore(){
+  const map = {
+    tf:      {yes_full:100, yes_partial:55, no:10, na:50},
+    topreq:  {yes:100, partial:50, no:5, na:50},
+    traceability:{yes:100, partial:50, no:5, na:50},
+    schedule:{yes:100, partial:50, no:10, na:50},
+    qms:     {yes:100, building:55, no:10, na:50},
+    uam_special:{yes:100, partial:55, no:15, na:50},
+  };
+  let total=0, count=0;
+  Object.keys(map).forEach(k=>{
+    if(answers[k]!==undefined){ total+=map[k][answers[k]]??50; count++; }
+  });
+  return count ? Math.round(total/count) : 50;
+}
+
+function getDimStatus(val){
+  if(!val||val==='na') return {label:'해당없음', cls:'na'};
+  if(['yes','yes_full'].includes(val)) return {label:'완료', cls:'good'};
+  if(['partial','yes_partial','building'].includes(val)) return {label:'진행중', cls:'warn'};
+  return {label:'미착수', cls:'bad'};
+}
+
+// ── 결과 화면 ──
+function showResult(){
+  const score = calcScore();
+  let level, levelCls;
+  if(score>=75){level='양호';levelCls='good';}
+  else if(score>=50){level='보통';levelCls='warn';}
+  else{level='위험';levelCls='bad';}
+
+  const risks=[];
+  if(answers.tf==='no') risks.push('인증 전담 조직 부재 — 업무 쏠림 및 일정 지연 위험');
+  if(answers.topreq==='no') risks.push('최상위 요구도 미정의 — 개발 방향 흔들림 위험');
+  if(answers.traceability==='no') risks.push('추적성 관리 없음 — 인증 심사 보완 요청 가능성');
+  if(answers.schedule==='no') risks.push('인증 일정 미연계 — PDR/CDR 이후 갑작스러운 일정 충격');
+  if(answers.uam_special==='no') risks.push('UAM 특수 기준 미파악 — 잘못된 전제로 개발 진행 위험');
+  if(answers.qms==='no') risks.push('QMS 미구축 — 인증 신청 자격 자체 미달 가능');
+
+  const dimLabels = {
+    tf:'TF 구성', topreq:'Top Requirement', traceability:'추적성 관리',
+    schedule:'일정 연계', qms:'QMS 구축', uam_special:'UAM 특수 기준'
+  };
+
+  let dimHtml = Object.keys(dimLabels).filter(k=>answers[k]!==undefined).map(k=>{
+    const s = getDimStatus(answers[k]);
+    return `<div class="dim-card"><div class="dim-label">${dimLabels[k]}</div><div class="dim-val ${s.cls}">${s.label}</div></div>`;
+  }).join('');
+
+  let riskHtml = risks.map(r=>`<div class="risk-item">⚠ ${r}</div>`).join('');
+
+  document.getElementById('progFill').style.width='100%';
+  document.getElementById('stepLabel').textContent='진단 완료';
+  document.getElementById('stepCount').textContent='';
+
+  document.getElementById('area').innerHTML = `
+    <div class="section-tag">진단 결과</div>
+    <div class="score-row">
+      <div class="score-num">${score}</div>
+      <div class="score-info">
+        <div class="score-label">인증 준비도 점수</div>
+        <div class="score-level ${levelCls}">${level}</div>
+      </div>
+    </div>
+    <div class="score-bar"><div class="score-fill" style="width:${score}%"></div></div>
+    <div class="dim-grid">${dimHtml}</div>
+    ${risks.length?`<div class="risk-title">주요 리스크</div><div class="risk-list">${riskHtml}</div>`:''}
+    <div class="mail-notice" id="mailNotice">
+      <strong>📧 결과를 이메일로 발송 중입니다...</strong>
+      ${userInfo.email}로 진단 결과를 보내드리고 있어요.
+    </div>
+    <button class="restart" onclick="restart()">처음부터 다시하기</button>
+  `;
+
+  sendEmail(score, level, risks, dimLabels);
+}
+
+// ── EmailJS 발송 ──
+async function sendEmail(score, level, risks, dimLabels){
+  const riskText = risks.length
+    ? risks.map(r=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:#fff7e6;border-left:3px solid #f5a623;border-radius:8px;margin-bottom:8px;"><span style="font-size:14px;">⚠️</span><span style="font-size:13px;color:#7a5c1e;line-height:1.6;">${r}</span></div>`).join('')
+    : '<div style="padding:12px 14px;background:#eaf5ed;border-left:3px solid #1f8a4c;border-radius:8px;font-size:13px;color:#1f8a4c;">현재 입력 기준으로 특이 리스크가 발견되지 않았습니다.</div>';
+
+  const dimScoreMap = {
+    tf:      {yes_full:100, yes_partial:55, no:10, na:50},
+    topreq:  {yes:100, partial:50, no:5, na:50},
+    traceability:{yes:100, partial:50, no:5, na:50},
+    schedule:{yes:100, partial:50, no:10, na:50},
+    qms:     {yes:100, building:55, no:10, na:50},
+    uam_special:{yes:100, partial:55, no:15, na:50},
+  };
+
+  const barColor = (v) => v>=75 ? '#1f8a4c' : v>=50 ? '#f5a623' : '#e0524c';
+
+  const dimChart = Object.keys(dimLabels).filter(k=>answers[k]!==undefined).map(k=>{
+    const val = dimScoreMap[k][answers[k]] ?? 50;
+    const color = barColor(val);
+    return `
+    <div style="margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:6px;">
+        <span style="color:#0b1830;font-weight:600;">${dimLabels[k]}</span>
+        <span style="color:${color};font-weight:700;font-size:13px;">${val}점</span>
+      </div>
+      <div style="height:10px;background:#eef1f5;border-radius:5px;overflow:hidden;">
+        <div style="height:100%;width:${val}%;background:${color};border-radius:5px;"></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const typeMap = {uam:'UAM/eVTOL',parts:'항공기 부품·장비',convert:'자동차·방산→항공',mro:'MRO/정비',other:'기타'};
+  const stageMap = {concept:'개념 설계',prelim:'예비 설계(PDR)',detail:'상세 설계(CDR)',test:'시험·인증 신청',na:'미정'};
+
+  const params = {
+    to_email: userInfo.email,
+    to_name: userInfo.name,
+    company: userInfo.company,
+    phone: userInfo.phone,
+    score: score,
+    level: level,
+    type: typeMap[answers.type]||'-',
+    stage: stageMap[answers.stage]||'-',
+    dim_result: dimChart,
+    risk_list: riskText,
+    reply_to: 'awcertificationsolution@gmail.com',
+  };
+
+  try {
+    await emailjs.send(SERVICE_ID, TEMPLATE_ID, params);
+    document.getElementById('mailNotice').innerHTML = `
+      <strong>✅ 이메일 발송 완료!</strong>
+      <strong>${userInfo.email}</strong>로 진단 결과를 보내드렸습니다.<br/>
+      3영업일 내 전문가가 추가 연락드립니다.
+    `;
+  } catch(err){
+    document.getElementById('mailNotice').innerHTML = `
+      <strong>이메일 발송에 실패했습니다.</strong>
+      결과를 화면에서 확인해주세요.<br/>담당자가 별도로 연락드리겠습니다.
+    `;
+  }
+}
+
+function restart(){
+  answers={};userInfo={};activeQ=[];current=0;
+  renderInfo();
+}
+
+renderInfo();
+</script>
+</body>
+</html>
