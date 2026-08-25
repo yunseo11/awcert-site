@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>항공 인증 준비도 무료 진단 — AW인증솔루션</title>
+<title>무료 전자책 증정 + 항공 인증 준비도 진단 — AW인증솔루션</title>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -34,6 +34,14 @@ body{background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',sans-se
 .field input{width:100%;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:14px;color:var(--ink);font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s}
 .field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(43,110,242,.12)}
 .field input::placeholder{color:var(--muted)}
+.consent-box{margin-top:6px;margin-bottom:4px}
+.consent-label{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:var(--sub);line-height:1.6;cursor:pointer;font-weight:600}
+.consent-label input{margin-top:2px;width:16px;height:16px;flex-shrink:0;accent-color:var(--blue);cursor:pointer}
+.consent-label a{color:var(--blue);font-weight:700;text-decoration:underline}
+.consent-detail{margin-top:8px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:10px;font-size:11.5px;color:var(--muted);line-height:1.8}
+.float-contact{position:fixed;bottom:28px;right:28px;z-index:70;display:flex;align-items:center;gap:10px;background:var(--blue);color:#fff;padding:20px 32px;border-radius:99px;font-family:'Rajdhani','Noto Sans KR',sans-serif;font-weight:800;font-size:18px;letter-spacing:-.01em;box-shadow:0 14px 34px rgba(43,110,242,.38);cursor:pointer;border:none;transition:.2s;text-decoration:none}
+.float-contact:hover{background:var(--blue-d);transform:translateY(-2px)}
+@media(max-width:640px){.float-contact{bottom:16px;right:16px;padding:16px 22px;font-size:15px}}
 .btn-primary{width:100%;padding:16px;background:var(--blue);color:#fff;border:none;border-radius:var(--radius);font-size:15px;font-weight:800;cursor:pointer;margin-top:10px;transition:background .15s,transform .15s;box-shadow:0 8px 20px rgba(43,110,242,.24)}
 .btn-primary:hover{background:var(--blue-d);transform:translateY(-1px)}
 .btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
@@ -79,6 +87,15 @@ body{background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',sans-se
 .risk-item{font-size:13px;color:#7a4a12;padding:13px 15px;background:#fff7ed;border:1px solid #fde3c0;border-radius:10px;display:flex;gap:9px;align-items:flex-start;line-height:1.55}
 .mail-notice{text-align:center;padding:24px;background:var(--blue-soft);border:1px solid #cbe0fd;border-radius:14px;font-size:13px;color:var(--sub);line-height:1.75}
 .mail-notice strong{display:block;font-size:16px;color:var(--navy);margin-bottom:5px;font-weight:800}
+.upsell-box{margin-top:16px;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.upsell-title{font-size:13px;font-weight:800;color:var(--navy);margin-bottom:10px}
+.upsell-card{padding:13px 0;border-top:1px solid var(--line2,var(--line))}
+.upsell-card:first-child{border-top:none}
+.upsell-card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px}
+.upsell-card-name{font-size:13.5px;font-weight:800;color:var(--navy)}
+.upsell-price{font-weight:800;color:var(--blue);font-family:'Rajdhani','Noto Sans KR',sans-serif;white-space:nowrap}
+.upsell-card-desc{font-size:11.5px;color:var(--sub);line-height:1.65}
+.upsell-link{display:block;text-align:center;margin-top:14px;font-size:12.5px;font-weight:800;color:var(--blue)}
 .restart{display:block;width:100%;text-align:center;font-size:12.5px;color:var(--muted);background:none;border:none;cursor:pointer;margin-top:18px;font-weight:600}
 .restart:hover{color:var(--sub)}
 </style>
@@ -90,11 +107,24 @@ body{background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',sans-se
   gtag('js', new Date());
   gtag('config', 'G-PG61ZNXM4D');
 </script>
+<meta name="description" content="10분 설문으로 항공 인증 준비도를 진단하고, 감항인증 실무 가이드 전자책과 진단 결과를 이메일로 함께 받아보세요."/>
+<meta name="keywords" content="항공기인증, 항공인증, 감항인증, TSOA, TSO, PMA, TC, AC, PC, UAM, 드론, 형식인증, 전파인증, 항공인증교육, 감항증명, 항공안전법, 항공인증컨설팅, 항공안전, Part21, Part23, Part25, Part27, Part29, 군용항공기, 민간항공기, 엔진인증, 부품인증, 제작증명, DO-160, DO-178C, DO-254, ARP4754, ARP4761, Production Certification, Type Certificate, Airworthiness Certificate, 항공인증 준비도 진단, 무료 진단, 인증 준비도 체크리스트"/>
+<link rel="canonical" href="https://awcertsolution.kr/diagnosis.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="무료 전자책 증정 + 항공 인증 준비도 진단 — AW인증솔루션"/>
+<meta property="og:description" content="10분 설문으로 항공 인증 준비도를 진단하고, 감항인증 실무 가이드 전자책과 진단 결과를 이메일로 함께 받아보세요."/>
+<meta property="og:image" content="https://awcertsolution.kr/assets/deliv-checklist.jpg"/>
+<meta property="og:url" content="https://awcertsolution.kr/diagnosis.html"/>
+<meta property="og:site_name" content="AW인증솔루션"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="무료 전자책 증정 + 항공 인증 준비도 진단 — AW인증솔루션"/>
+<meta name="twitter:description" content="10분 설문으로 항공 인증 준비도를 진단하고, 감항인증 실무 가이드 전자책과 진단 결과를 이메일로 함께 받아보세요."/>
+<meta name="twitter:image" content="https://awcertsolution.kr/assets/deliv-checklist.jpg"/>
 </head>
 <body>
 <form name="aw-diagnosis-request" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input type="hidden" name="form-name" value="aw-diagnosis-request"/>
-  <input name="name"/><input name="company"/><input name="phone"/><input name="email"/><input name="bot-field"/>
+  <input name="name"/><input name="company"/><input name="phone"/><input name="email"/><input name="consent"/><input name="bot-field"/>
 </form>
 
 <div class="logo">→ AW인증솔루션 <span>by 항공인증컨설팅</span></div>
@@ -208,15 +238,33 @@ function renderInfo(){
   document.getElementById('stepCount').textContent = '';
   document.getElementById('progFill').style.width = '0%';
   document.getElementById('area').innerHTML = `
-    <div class="section-tag">STEP 1 · 정보 입력</div>
-    <div class="form-title">무료 인증 준비도 진단</div>
-    <div class="form-sub">아래 정보를 입력하시면 진단 결과를<br/>이메일로 바로 보내드립니다.</div>
+    <div class="section-tag">STEP 1 · 무료 자료 받기</div>
+    <div class="form-title">🎁 전자책 무료 증정<br/>+ 인증 준비도 진단</div>
+    <div class="form-sub">간단한 설문(1분)에 답하시면 <b>감항인증 첫걸음 핵심 요약본</b>과<br/>우리 프로젝트의 <b>인증 준비도 점수·리스크 리포트</b>를<br/>이메일로 함께 보내드립니다.</div>
     <div class="field"><label>성함 *</label><input type="text" id="inName" placeholder="홍길동" required/></div>
     <div class="field"><label>회사명 *</label><input type="text" id="inCompany" placeholder="(주)회사명" required/></div>
     <div class="field"><label>전화번호 *</label><input type="tel" id="inPhone" placeholder="010-0000-0000" required/></div>
-    <div class="field"><label>이메일 주소 * (결과 수신용)</label><input type="email" id="inEmail" placeholder="example@company.com" required/></div>
-    <button class="btn-primary" onclick="startDiag()">무료 진단 시작하기 →</button>
+    <div class="field"><label>이메일 주소 * (전자책·결과 수신용)</label><input type="email" id="inEmail" placeholder="example@company.com" required/></div>
+    <div class="consent-box">
+      <label class="consent-label">
+        <input type="checkbox" id="inConsent"/>
+        <span>[필수] 개인정보 수집 및 이용에 동의합니다. <a href="javascript:void(0)" onclick="toggleConsent(event)">자세히 보기</a></span>
+      </label>
+      <div class="consent-detail" id="consentDetail" style="display:none">
+        수집 항목 : 성함, 회사명, 전화번호, 이메일 주소<br/>
+        수집 목적 : 전자책 발송, 인증 준비도 진단 결과 안내, 관련 상담 응대<br/>
+        보유 및 이용 기간 : 목적 달성 시 또는 이용자의 동의 철회 시까지<br/>
+        이용자는 개인정보 수집·이용에 대한 동의를 거부할 권리가 있으며, 동의하지 않으실 경우 무료 진단 서비스 이용이 제한됩니다.
+      </div>
+    </div>
+    <button class="btn-primary" onclick="startDiag()">무료 전자책 + 진단 받기 →</button>
   `;
+}
+
+function toggleConsent(e){
+  e.preventDefault();
+  const d = document.getElementById('consentDetail');
+  d.style.display = d.style.display==='none' ? 'block' : 'none';
 }
 
 function startDiag(){
@@ -226,6 +274,7 @@ function startDiag(){
   const email = document.getElementById('inEmail').value.trim();
   if(!name||!company||!phone||!email){alert('모든 항목을 입력해주세요.');return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('이메일 주소를 올바르게 입력해주세요.');return;}
+  if(!document.getElementById('inConsent').checked){alert('개인정보 수집 및 이용에 동의해주세요.');return;}
   userInfo = {name, company, phone, email};
   // 신청자 정보 네티파이 폼으로 전송 (진단 이탈해도 리드 확보)
   try{
@@ -233,6 +282,7 @@ function startDiag(){
     fd.append('form-name','aw-diagnosis-request');
     fd.append('name',name);fd.append('company',company);
     fd.append('phone',phone);fd.append('email',email);
+    fd.append('consent','동의함 (' + new Date().toISOString() + ')');
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:fd.toString()});
   }catch(e){}
   activeQ = getActiveQ('');
@@ -361,8 +411,24 @@ function showResult(){
     <div class="dim-grid">${dimHtml}</div>
     ${risks.length?`<div class="risk-title">주요 리스크</div><div class="risk-list">${riskHtml}</div>`:''}
     <div class="mail-notice" id="mailNotice">
-      <strong>📧 결과를 이메일로 발송 중입니다...</strong>
-      ${userInfo.email}로 진단 결과를 보내드리고 있어요.
+      <strong>📧 전자책 + 진단 결과를 발송 중입니다...</strong>
+      ${userInfo.email}로 감항인증 첫걸음 핵심 요약본과 진단 결과를 함께 보내드리고 있어요.
+    </div>
+    <div class="upsell-box">
+      <div class="upsell-title">더 깊이 준비하고 싶다면</div>
+      <div class="upsell-card">
+        <div class="upsell-card-head"><span class="upsell-card-name">인증 기초 전자책</span><span class="upsell-price">29,000원</span></div>
+        <p class="upsell-card-desc">PART 21·TC·STC·TSOA·PMA — 군용/민간 감항 기준을 개발자 관점에서 풀어쓴 입문 가이드입니다. 이 요약본보다 더 깊이 있게, 실패 사례와 규정 비교까지 다룹니다.</p>
+      </div>
+      <div class="upsell-card">
+        <div class="upsell-card-head"><span class="upsell-card-name">인증 교육</span><span class="upsell-price">견적 문의</span></div>
+        <p class="upsell-card-desc">감항인증 개론부터 실무 워크숍, 기업 맞춤 내재화 과정까지 — 팀이 인증을 직접 이해하고 다룰 수 있게 합니다.</p>
+      </div>
+      <div class="upsell-card">
+        <div class="upsell-card-head"><span class="upsell-card-name">인증 전략 패키지</span><span class="upsell-price">견적 문의</span></div>
+        <p class="upsell-card-desc">진단부터 전략·로드맵, 문서체계 구축까지 — 전문가가 인증 완주까지 함께 동행합니다.</p>
+      </div>
+      <a class="upsell-link" href="index.html#pricing">자세히 보기 →</a>
     </div>
     <button class="restart" onclick="restart()">처음부터 다시하기</button>
   `;
@@ -416,6 +482,10 @@ async function sendEmail(score, level, risks, dimLabels){
     stage: stageMap[answers.stage]||'-',
     dim_result: dimChart,
     risk_list: riskText,
+    // EmailJS 템플릿(template_metc23n)에 {{ebook_title}}, {{ebook_url}} 변수를 추가해야
+    // 이메일 본문에 전자책 다운로드 링크가 표시됩니다.
+    ebook_title: '감항인증 첫걸음 핵심 요약본',
+    ebook_url: 'https://awcertsolution.kr/assets/aw-ebook-summary.pdf',
     reply_to: 'awcertificationsolution@gmail.com',
   };
 
@@ -423,8 +493,8 @@ async function sendEmail(score, level, risks, dimLabels){
     await emailjs.send(SERVICE_ID, TEMPLATE_ID, params);
     document.getElementById('mailNotice').innerHTML = `
       <strong>✅ 이메일 발송 완료!</strong>
-      <strong>${userInfo.email}</strong>로 진단 결과를 보내드렸습니다.<br/>
-      3영업일 내 전문가가 추가 연락드립니다.
+      <strong>${userInfo.email}</strong>로 전자책과 진단 결과를 보내드렸습니다.<br/>
+      메일이 보이지 않으면 스팸함도 확인해주세요 · 3영업일 내 전문가가 추가 연락드립니다.
     `;
   } catch(err){
     document.getElementById('mailNotice').innerHTML = `
@@ -441,5 +511,6 @@ function restart(){
 
 renderInfo();
 </script>
+<button class="float-contact" onclick="location.href='index.html#contact'" aria-label="문의하기">💬 문의하기</button>
 </body>
 </html>
